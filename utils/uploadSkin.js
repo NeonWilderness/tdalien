@@ -6,7 +6,7 @@
 const argv = require('minimist')(process.argv.slice(2));
 const fs = require('fs');
 const path = require('path');
-const twoday = require('@neonwilderness/twoday');
+const { Twoday } = require('@neonwilderness/twoday');
 
 require('node:process').loadEnvFile();
 
@@ -24,7 +24,7 @@ const platform = argv.platform.toLowerCase();
 
 (async () => {
   try {
-    const td = new twoday.Twoday(platform, { delay: 300 });
+    const td = new Twoday(platform);
     await td.login();
     await td.useLayout(alias, 'alien');
 

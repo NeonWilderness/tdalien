@@ -4,7 +4,7 @@
  *
  */
 const argv = require('minimist')(process.argv.slice(2));
-const twoday = require('@neonwilderness/twoday');
+const { Twoday } = require('@neonwilderness/twoday');
 
 require('node:process').loadEnvFile();
 
@@ -22,7 +22,7 @@ const users = process.env.USERSTATS.split('|');
     const pkg = await response.json();
     console.log(`\nCurrent Github Alien version is ${pkg.version}`);
 
-    const td = new twoday.Twoday(platform, { delay: 300 });
+    const td = new Twoday(platform);
     let userVersions = [];
     for (let alias of users) {
       const version = await td.checkUserAlienVersion(alias);
